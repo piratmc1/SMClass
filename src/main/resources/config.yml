@@ -54,7 +54,7 @@ classes:
     icon: BOW
 
 messages:
-  prefix: "&8[&bSMClass&8] &r"
+  prefix: "&7>>>>> &r"
   no-permission: "&cYou do not have permission to do that."
   player-only: "&cOnly players can use this command."
   usage: "&7Usage: &f/smclass <list|info|choose|clear|menu|reload>"
