@@ -87,7 +87,7 @@ public final class Messages {
     private static String applyPlaceholders(String message, String... placeholders) {
         String result = message;
         for (int index = 0; index + 1 < placeholders.length; index += 2) {
-            result = result.replace("%" + placeholders[index] + "%", placeholders[index + 1]);
+            result = result.replace(placeholders[index], placeholders[index + 1]);
         }
         return result;
     }
