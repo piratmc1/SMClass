@@ -9,6 +9,7 @@
 - **Class Commands** — Players can list classes, view class stats, choose a class and clear their class.
 - **Class Menu** — `/smclass menu` opens a clickable inventory with all classes. Administrators can open the same menu for another player with `/smclass menu <player>`.
 - **Console and Target Support** — `/smclass choose <class> [player]` and `/smclass clear [player]` work from the console and allow administrators to manage another player's class without granting that player any command permission.
+- **PlaceholderAPI Support** — Optional `smclass` PlaceholderAPI expansion with class name, id and stats placeholders.
 - **Optional Default Class** — Automatically assigns a configured class to players who have not chosen one.
 - **Optional Per-Class Permissions** — Restrict individual classes with a `permission` option in the class config.
 - **Player Data Storage** — Stores the selected class in the player's own data (`PersistentDataContainer`). No separate database or player data files are created.
@@ -20,6 +21,7 @@
 - Paper server compatible with plugin API `26.3`.
 - Java 25.
 - MCore installed and enabled before SMClass.
+- PlaceholderAPI installed and enabled (optional, only needed for placeholders).
 
 ## Permissions
 
@@ -45,6 +47,26 @@ A class can also require its own permission through the `permission` option in `
 | `/smclass reload` | Reloads `config.yml` and reapplies classes to online players. | `smclass.admin` |
 
 The command alias is `/sclass`.
+
+## PlaceholderAPI
+
+PlaceholderAPI is optional. When it is installed and enabled, SMClass automatically registers the `smclass` expansion. If PlaceholderAPI was installed after SMClass, restart the server so the expansion can register. Config changes applied with `/smclass reload` are reflected by the placeholders immediately.
+
+| Placeholder | Description |
+|---|---|
+| `%smclass_class%` | Current class display name with legacy color codes (`§`). Empty if the player has no class. |
+| `%smclass_class_plain%` | Current class display name without color codes. |
+| `%smclass_class_id%` | Current class id. |
+| `%smclass_health%` | Configured health in hearts. |
+| `%smclass_defense%` | Configured defense (armor points). |
+| `%smclass_damage%` | Configured attack damage. |
+| `%smclass_speed%` | Configured movement speed multiplier. |
+| `%smclass_range%` | Configured attack range in blocks. |
+| `%smclass_combat%` | `ranged` or `melee`. |
+| `%smclass_ranged%` | `true` or `false`. |
+| `%smclass_has_class%` | `true` if the player has a class, otherwise `false`. |
+
+If a player has no selected class, numeric placeholders return `0`, text placeholders return an empty string, and `%smclass_has_class%` returns `false`.
 
 ## Configuration
 
@@ -111,6 +133,7 @@ SMClass does not create its own database, shadow JAR or additional libraries. Th
 
 - Minecraft server software: Paper
 - Platform: Bukkit / Paper plugin API (Adventure)
+- PlaceholderAPI: optional, expansion identifier `smclass`
 - Storage: player's own data (`PersistentDataContainer`)
 - Developed primarily for the Minecraft and Paper version used by the PiratMC server. Compatibility with other versions is not guaranteed.
 

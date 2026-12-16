@@ -6,11 +6,13 @@ api-version: '26.3'
 load: POSTWORLD
 depend:
   - MCore
+softdepend:
+  - PlaceholderAPI
 
 commands:
   smclass:
     description: Manage player classes
-    usage: /smclass <list|info|choose|clear|reload>
+    usage: /smclass <list|info|choose|clear|menu|reload>
     aliases:
       - sclass
 

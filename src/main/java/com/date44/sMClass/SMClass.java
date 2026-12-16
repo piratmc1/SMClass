@@ -21,6 +21,7 @@ public final class SMClass extends JavaPlugin {
     private ClassStorage storage;
     private ClassMenu menu;
     private Messages messages;
+    private SMClassPlaceholders placeholders;
     private String defaultClassId = "";
 
     @Override
@@ -46,10 +47,32 @@ public final class SMClass extends JavaPlugin {
         }
         Bukkit.getPluginManager().registerEvents(new ClassListener(this), this);
         Bukkit.getPluginManager().registerEvents(menu, this);
+        registerPlaceholders();
+    }
+
+    private void registerPlaceholders() {
+        if (Bukkit.getPluginManager().getPlugin("PlaceholderAPI") == null) {
+            return;
+        }
+        try {
+            placeholders = new SMClassPlaceholders(this);
+            if (placeholders.register()) {
+                getLogger().info("PlaceholderAPI expansion registered.");
+            } else {
+                getLogger().warning("Could not register the PlaceholderAPI expansion.");
+            }
+        } catch (NoClassDefFoundError error) {
+            getLogger().warning(
+                    "PlaceholderAPI is installed but the SMClass expansion could not be loaded.");
+        }
     }
 
     @Override
     public void onDisable() {
+        if (placeholders != null) {
+            placeholders.unregister();
+            placeholders = null;
+        }
         if (menu != null) {
             menu.closeAll();
         }

@@ -1,6 +1,7 @@
 package com.date44.sMClass;
 
 import org.bukkit.NamespacedKey;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
@@ -16,7 +17,7 @@ public final class ClassStorage {
         this.key = new NamespacedKey(plugin, "class");
     }
 
-    public String get(Player player) {
+    public String get(OfflinePlayer player) {
         return player.getPersistentDataContainer().get(key, PersistentDataType.STRING);
     }
 
