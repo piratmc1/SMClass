@@ -1,0 +1,23 @@
+name: SMClass
+version: '${version}'
+
+main: com.date44.sMClass.SMClass
+api-version: '26.3'
+load: POSTWORLD
+depend:
+  - MCore
+
+commands:
+  smclass:
+    description: Manage player classes
+    usage: /smclass <list|info|choose|clear|reload>
+    aliases:
+      - sclass
+
+permissions:
+  smclass.use:
+    description: Allows using player class commands
+    default: true
+  smclass.admin:
+    description: Allows reloading the SMClass configuration
+    default: op

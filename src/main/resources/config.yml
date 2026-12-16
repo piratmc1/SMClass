@@ -1,0 +1,96 @@
+# SMClass configuration.
+#
+# Class selection is stored in the player's own data (PersistentDataContainer).
+# SMClass does not create its own database or any extra player data files.
+#
+# Add, remove or edit classes under "classes". The key is the class id used
+# in commands (case-insensitive). Each class supports these options:
+#   display-name - name shown to players, supports & color codes
+#   health       - max health in hearts (1 heart = 2 health points)
+#   defense      - armor points (0 = none, 30 = maximum)
+#   damage       - attack damage in health points (2 = 1 heart)
+#   speed        - movement speed multiplier (1.0 = normal)
+#   range        - entity interaction (attack) range in blocks
+#   ranged       - marks the class as a ranged class for display purposes
+#   permission   - optional permission required to choose the class
+#   icon         - item shown for the class in the menu
+
+# Class assigned to players who have not chosen one yet.
+# Leave empty to keep players classless until they choose a class.
+default-class: ""
+
+classes:
+  mage:
+    display-name: "&bMage"
+    health: 7.0
+    defense: 4.0
+    damage: 4.0
+    speed: 1.0
+    range: 4.0
+    ranged: true
+    permission: ""
+    icon: BLAZE_ROD
+
+  warrior:
+    display-name: "&cWarrior"
+    health: 15.0
+    defense: 10.0
+    damage: 3.0
+    speed: 1.0
+    range: 3.0
+    ranged: false
+    permission: ""
+    icon: IRON_SWORD
+
+  archer:
+    display-name: "&aArcher"
+    health: 10.0
+    defense: 3.0
+    damage: 2.0
+    speed: 1.5
+    range: 3.0
+    ranged: true
+    permission: ""
+    icon: BOW
+
+messages:
+  prefix: "&8[&bSMClass&8] &r"
+  no-permission: "&cYou do not have permission to do that."
+  player-only: "&cOnly players can use this command."
+  usage: "&7Usage: &f/smclass <list|info|choose|clear|menu|reload>"
+  unknown-class: "&cUnknown class: &f%class%"
+  player-not-found: "&cPlayer &f%player% &cis not online."
+  class-selected: "&aYou are now a &f%class%&a."
+  class-assigned-other: "&aClass &f%class% &aassigned to &f%player%&a."
+  class-cleared: "&aYour class has been cleared."
+  class-cleared-other: "&aClass cleared for &f%player%&a."
+  class-none: "&7You do not have a class yet."
+  class-list-header: "&7Available classes:"
+  class-list-entry: "&8- &f%class% &7(%id%)"
+  class-list-empty: "&7No classes are defined."
+  class-info:
+    - "&8&m------------------------"
+    - "&f%class% &7(%id%)"
+    - "&7Health: &f%health% &7hearts"
+    - "&7Defense: &f%defense%"
+    - "&7Damage: &f%damage%"
+    - "&7Speed: &f%speed%&7x"
+    - "&7Range: &f%range% &7blocks"
+    - "&7Combat: &f%combat%"
+    - "&8&m------------------------"
+  menu-title: "&8Classes: &f%player%"
+  menu-class-name: "%class%"
+  menu-class-lore:
+    - "&7Health: &f%health% &7hearts"
+    - "&7Defense: &f%defense%"
+    - "&7Damage: &f%damage%"
+    - "&7Speed: &f%speed%&7x"
+    - "&7Range: &f%range% &7blocks"
+    - "&7Combat: &f%combat%"
+    - "&8Click to select"
+  menu-current: "&aCurrent class"
+  menu-clear-name: "&cClear class"
+  menu-clear-lore:
+    - "&7Removes the current class."
+    - "&8Click to clear."
+  reloaded: "&aConfiguration reloaded."
