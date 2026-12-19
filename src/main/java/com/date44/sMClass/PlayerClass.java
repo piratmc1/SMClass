@@ -99,6 +99,6 @@ public record PlayerClass(
                 defaults.put(attribute, instance.getBaseValue());
             }
         }
-        return defaults;
+        return Map.copyOf(defaults);
     }
 }

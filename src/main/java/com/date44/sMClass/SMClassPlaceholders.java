@@ -94,11 +94,11 @@ public final class SMClassPlaceholders extends PlaceholderExpansion {
             case "class" -> LEGACY_SECTION.serialize(LEGACY.deserialize(playerClass.displayName()));
             case "class_plain" -> plain(playerClass.displayName());
             case "class_id" -> playerClass.id();
-            case "health" -> format(playerClass.health());
-            case "defense" -> format(playerClass.defense());
-            case "damage" -> format(playerClass.damage());
-            case "speed" -> format(playerClass.speed());
-            case "range" -> format(playerClass.range());
+            case "health" -> Messages.formatNumber(playerClass.health());
+            case "defense" -> Messages.formatNumber(playerClass.defense());
+            case "damage" -> Messages.formatNumber(playerClass.damage());
+            case "speed" -> Messages.formatNumber(playerClass.speed());
+            case "range" -> Messages.formatNumber(playerClass.range());
             case "combat" -> playerClass.ranged() ? "ranged" : "melee";
             case "ranged" -> Boolean.toString(playerClass.ranged());
             default -> null;
@@ -107,12 +107,5 @@ public final class SMClassPlaceholders extends PlaceholderExpansion {
 
     private static String plain(String legacyText) {
         return PLAIN.serialize(LEGACY.deserialize(legacyText));
-    }
-
-    private static String format(double value) {
-        if (value == Math.rint(value)) {
-            return String.valueOf((long) value);
-        }
-        return String.format(Locale.ROOT, "%.1f", value);
     }
 }

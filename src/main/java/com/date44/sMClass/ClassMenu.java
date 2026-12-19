@@ -17,7 +17,6 @@ import org.bukkit.persistence.PersistentDataType;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.UUID;
 
 /**
@@ -27,6 +26,7 @@ public final class ClassMenu implements Listener {
     private static final String ACTION_CLEAR = "clear";
     private static final String ACTION_CLASS_PREFIX = "class:";
     private static final int MAX_SLOTS = 54;
+    private static final int ITEMS_PER_ROW = 9;
 
     private final SMClass plugin;
     private final NamespacedKey actionKey;
@@ -43,8 +43,7 @@ public final class ClassMenu implements Listener {
     public void open(Player viewer, Player target) {
         List<PlayerClass> classes = new ArrayList<>(plugin.classes().all());
         int visibleClasses = Math.min(classes.size(), MAX_SLOTS - 1);
-        int itemCount = visibleClasses + 1;
-        int size = Math.min(MAX_SLOTS, Math.max(9, ((itemCount + 8) / 9) * 9));
+        int size = calculateInventorySize(visibleClasses + 1);
 
         ClassMenuHolder holder = new ClassMenuHolder(target.getUniqueId(), target.getName());
         Inventory inventory = Bukkit.createInventory(
@@ -76,11 +75,11 @@ public final class ClassMenu implements Listener {
                 "menu-class-lore",
                 "%class%", playerClass.displayName(),
                 "%id%", playerClass.id(),
-                "%health%", format(playerClass.health()),
-                "%defense%", format(playerClass.defense()),
-                "%damage%", format(playerClass.damage()),
-                "%speed%", format(playerClass.speed()),
-                "%range%", format(playerClass.range()),
+                "%health%", Messages.formatNumber(playerClass.health()),
+                "%defense%", Messages.formatNumber(playerClass.defense()),
+                "%damage%", Messages.formatNumber(playerClass.damage()),
+                "%speed%", Messages.formatNumber(playerClass.speed()),
+                "%range%", Messages.formatNumber(playerClass.range()),
                 "%combat%", playerClass.ranged() ? "ranged" : "melee"));
         if (playerClass.id().equalsIgnoreCase(currentClassId)) {
             lore.add(plugin.messages().get("menu-current"));
@@ -208,11 +207,9 @@ public final class ClassMenu implements Listener {
         }
     }
 
-    private static String format(double value) {
-        if (value == Math.rint(value)) {
-            return String.valueOf((long) value);
-        }
-        return String.format(Locale.ROOT, "%.1f", value);
+    private static int calculateInventorySize(int itemCount) {
+        int rows = (itemCount + ITEMS_PER_ROW - 1) / ITEMS_PER_ROW;
+        return Math.min(MAX_SLOTS, Math.max(ITEMS_PER_ROW, rows * ITEMS_PER_ROW));
     }
 
     private static final class ClassMenuHolder implements InventoryHolder {

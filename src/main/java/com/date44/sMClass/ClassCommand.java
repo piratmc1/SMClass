@@ -132,28 +132,21 @@ public final class ClassCommand implements CommandExecutor, TabCompleter {
             self = true;
         }
 
-        if (self) {
-            if (!admin && !canChooseClass(sender, playerClass)) {
-                return;
-            }
-            plugin.choose(target, playerClass);
-            plugin.messages().send(
-                    target,
-                    "class-selected",
-                    "%class%", playerClass.displayName());
+        if (self && !admin && !canChooseClass(sender, playerClass)) {
             return;
         }
-
         plugin.choose(target, playerClass);
         plugin.messages().send(
                 target,
                 "class-selected",
                 "%class%", playerClass.displayName());
-        plugin.messages().send(
-                sender,
-                "class-assigned-other",
-                "%class%", playerClass.displayName(),
-                "%player%", target.getName());
+        if (!self) {
+            plugin.messages().send(
+                    sender,
+                    "class-assigned-other",
+                    "%class%", playerClass.displayName(),
+                    "%player%", target.getName());
+        }
     }
 
     private void clear(CommandSender sender, String[] args) {
@@ -234,11 +227,11 @@ public final class ClassCommand implements CommandExecutor, TabCompleter {
                 "class-info",
                 "%class%", playerClass.displayName(),
                 "%id%", playerClass.id(),
-                "%health%", format(playerClass.health()),
-                "%defense%", format(playerClass.defense()),
-                "%damage%", format(playerClass.damage()),
-                "%speed%", format(playerClass.speed()),
-                "%range%", format(playerClass.range()),
+                "%health%", Messages.formatNumber(playerClass.health()),
+                "%defense%", Messages.formatNumber(playerClass.defense()),
+                "%damage%", Messages.formatNumber(playerClass.damage()),
+                "%speed%", Messages.formatNumber(playerClass.speed()),
+                "%range%", Messages.formatNumber(playerClass.range()),
                 "%combat%", playerClass.ranged() ? "ranged" : "melee");
     }
 
@@ -273,13 +266,6 @@ public final class ClassCommand implements CommandExecutor, TabCompleter {
 
     private void playerNotFound(CommandSender sender, String name) {
         plugin.messages().send(sender, "player-not-found", "%player%", name);
-    }
-
-    private static String format(double value) {
-        if (value == Math.rint(value)) {
-            return String.valueOf((long) value);
-        }
-        return String.format(Locale.ROOT, "%.1f", value);
     }
 
     @Override
