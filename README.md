@@ -113,7 +113,7 @@ classes:
 - `default-class` — class id assigned to players without a selected class. Leave empty to disable.
 - `classes.<id>.display-name` — name shown to players. Supports `&` color codes.
 - `classes.<id>.health` — max health in hearts (1 heart = 2 health points).
-- `classes.<id>.defense` — armor points added to the player.
+- `classes.<id>.defense` — armor points applied to the player.
 - `classes.<id>.damage` — base attack damage in health points (2 = 1 heart).
 - `classes.<id>.speed` — movement speed multiplier (`1.0` is normal).
 - `classes.<id>.range` — entity interaction (attack) range in blocks.
@@ -121,7 +121,7 @@ classes:
 - `classes.<id>.permission` — optional permission required to choose the class. Leave empty to disable.
 - `classes.<id>.icon` — item material shown for the class in the menu (for example `BLAZE_ROD`, `IRON_SWORD` or `BOW`).
 
-New classes can be added by adding a new key under `classes` and running `/smclass reload`. Class ids are case-insensitive. Invalid or missing numeric values fall back to safe defaults and a warning is logged.
+New classes can be added by adding a new key under `classes` and running `/smclass reload`. Class ids are case-insensitive. Missing numeric values use safe defaults; invalid numeric values fall back to safe defaults and a warning is logged.
 
 The `messages` section contains all player-facing messages with `&` color codes and supports the placeholders `%class%`, `%id%`, `%health%`, `%defense%`, `%damage%`, `%speed%`, `%range%` and `%combat%` where applicable. Menu titles, item names and lore are configured with `menu-title`, `menu-class-name`, `menu-class-lore`, `menu-current`, `menu-clear-name` and `menu-clear-lore`.
 
