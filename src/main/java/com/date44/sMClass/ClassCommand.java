@@ -227,12 +227,14 @@ public final class ClassCommand implements CommandExecutor, TabCompleter {
                 "class-info",
                 "%class%", playerClass.displayName(),
                 "%id%", playerClass.id(),
-                "%health%", Messages.formatNumber(playerClass.health()),
-                "%defense%", Messages.formatNumber(playerClass.defense()),
-                "%damage%", Messages.formatNumber(playerClass.damage()),
-                "%speed%", Messages.formatNumber(playerClass.speed()),
-                "%range%", Messages.formatNumber(playerClass.range()),
-                "%combat%", playerClass.ranged() ? "ranged" : "melee");
+                "%health%", SMClass.formatNumber(playerClass.health()),
+                "%defense%", SMClass.formatNumber(playerClass.defense()),
+                "%damage%", SMClass.formatNumber(playerClass.damage()),
+                "%speed%", SMClass.formatNumber(playerClass.speed()),
+                "%range%", SMClass.formatNumber(playerClass.range()),
+                "%combat%", plugin.messages().text(
+                        sender,
+                        playerClass.ranged() ? "ranged" : "melee"));
     }
 
     private boolean hasUsePermission(CommandSender sender) {

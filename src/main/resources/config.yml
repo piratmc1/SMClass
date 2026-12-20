@@ -1,5 +1,10 @@
 # SMClass configuration.
 #
+# Player messages are loaded from the shared MCore language files
+# (plugins/MCore/lang/<code>.yml). Optional per-plugin overrides can still be
+# added under a "messages" section; values there take precedence over the
+# shared translations.
+#
 # Class selection is stored in the player's own data (PersistentDataContainer).
 # SMClass does not create its own database or any extra player data files.
 #
@@ -52,45 +57,3 @@ classes:
     ranged: true
     permission: ""
     icon: BOW
-
-messages:
-  prefix: "&7>>>>> &r"
-  no-permission: "&cYou do not have permission to do that."
-  player-only: "&cOnly players can use this command."
-  usage: "&7Usage: &f/smclass <list|info|choose|clear|menu|reload>"
-  unknown-class: "&cUnknown class: &f%class%"
-  player-not-found: "&cPlayer &f%player% &cis not online."
-  class-selected: "&aYou are now a &f%class%&a."
-  class-assigned-other: "&aClass &f%class% &aassigned to &f%player%&a."
-  class-cleared: "&aYour class has been cleared."
-  class-cleared-other: "&aClass cleared for &f%player%&a."
-  class-none: "&7You do not have a class yet."
-  class-list-header: "&7Available classes:"
-  class-list-entry: "&8- &f%class% &7(%id%)"
-  class-list-empty: "&7No classes are defined."
-  class-info:
-    - "&8&m------------------------"
-    - "&f%class% &7(%id%)"
-    - "&7Health: &f%health% &7hearts"
-    - "&7Defense: &f%defense%"
-    - "&7Damage: &f%damage%"
-    - "&7Speed: &f%speed%&7x"
-    - "&7Range: &f%range% &7blocks"
-    - "&7Combat: &f%combat%"
-    - "&8&m------------------------"
-  menu-title: "&8Classes: &f%player%"
-  menu-class-name: "%class%"
-  menu-class-lore:
-    - "&7Health: &f%health% &7hearts"
-    - "&7Defense: &f%defense%"
-    - "&7Damage: &f%damage%"
-    - "&7Speed: &f%speed%&7x"
-    - "&7Range: &f%range% &7blocks"
-    - "&7Combat: &f%combat%"
-    - "&8Click to select"
-  menu-current: "&aCurrent class"
-  menu-clear-name: "&cClear class"
-  menu-clear-lore:
-    - "&7Removes the current class."
-    - "&8Click to clear."
-  reloaded: "&aConfiguration reloaded."

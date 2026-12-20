@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -49,19 +50,22 @@ public final class ClassMenu implements Listener {
         Inventory inventory = Bukkit.createInventory(
                 holder,
                 size,
-                plugin.messages().get("menu-title", "%player%", target.getName()));
+                plugin.messages().get(viewer, "menu-title", "%player%", target.getName()));
         holder.setInventory(inventory);
 
         String currentClassId = plugin.storage().get(target);
         for (int index = 0; index < visibleClasses; index++) {
-            inventory.setItem(index, createClassItem(classes.get(index), currentClassId));
+            inventory.setItem(index, createClassItem(viewer, classes.get(index), currentClassId));
         }
-        inventory.setItem(size - 1, createClearItem());
+        inventory.setItem(size - 1, createClearItem(viewer));
 
         viewer.openInventory(inventory);
     }
 
-    private ItemStack createClassItem(PlayerClass playerClass, String currentClassId) {
+    private ItemStack createClassItem(
+            CommandSender viewer,
+            PlayerClass playerClass,
+            String currentClassId) {
         ItemStack item = new ItemStack(playerClass.icon());
         ItemMeta meta = item.getItemMeta();
         if (meta == null) {
@@ -69,20 +73,24 @@ public final class ClassMenu implements Listener {
         }
 
         meta.displayName(plugin.messages().get(
+                viewer,
                 "menu-class-name", "%class%", playerClass.displayName()));
 
         List<Component> lore = new ArrayList<>(plugin.messages().getList(
+                viewer,
                 "menu-class-lore",
                 "%class%", playerClass.displayName(),
                 "%id%", playerClass.id(),
-                "%health%", Messages.formatNumber(playerClass.health()),
-                "%defense%", Messages.formatNumber(playerClass.defense()),
-                "%damage%", Messages.formatNumber(playerClass.damage()),
-                "%speed%", Messages.formatNumber(playerClass.speed()),
-                "%range%", Messages.formatNumber(playerClass.range()),
-                "%combat%", playerClass.ranged() ? "ranged" : "melee"));
+                "%health%", SMClass.formatNumber(playerClass.health()),
+                "%defense%", SMClass.formatNumber(playerClass.defense()),
+                "%damage%", SMClass.formatNumber(playerClass.damage()),
+                "%speed%", SMClass.formatNumber(playerClass.speed()),
+                "%range%", SMClass.formatNumber(playerClass.range()),
+                "%combat%", plugin.messages().text(
+                        viewer,
+                        playerClass.ranged() ? "ranged" : "melee")));
         if (playerClass.id().equalsIgnoreCase(currentClassId)) {
-            lore.add(plugin.messages().get("menu-current"));
+            lore.add(plugin.messages().get(viewer, "menu-current"));
         }
         meta.lore(lore);
         meta.getPersistentDataContainer().set(
@@ -93,14 +101,14 @@ public final class ClassMenu implements Listener {
         return item;
     }
 
-    private ItemStack createClearItem() {
+    private ItemStack createClearItem(CommandSender viewer) {
         ItemStack item = new ItemStack(Material.BARRIER);
         ItemMeta meta = item.getItemMeta();
         if (meta == null) {
             return item;
         }
-        meta.displayName(plugin.messages().get("menu-clear-name"));
-        meta.lore(plugin.messages().getList("menu-clear-lore"));
+        meta.displayName(plugin.messages().get(viewer, "menu-clear-name"));
+        meta.lore(plugin.messages().getList(viewer, "menu-clear-lore"));
         meta.getPersistentDataContainer().set(
                 actionKey,
                 PersistentDataType.STRING,

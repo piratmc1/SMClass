@@ -14,6 +14,7 @@
 - **Optional Per-Class Permissions** — Restrict individual classes with a `permission` option in the class config.
 - **Player Data Storage** — Stores the selected class in the player's own data (`PersistentDataContainer`). No separate database or player data files are created.
 - **Config Reload** — Reload classes, messages and settings with `/smclass reload`.
+- **Localized Messages** — Player messages, menus and lists come from the shared MCore language files (`plugins/MCore/lang/<code>.yml`) and follow each player's `/language` choice.
 - **Shared Permissions via MCore** — Permissions are registered through [MCore](https://github.com/piratmc1/MCore).
 
 ## Requirements
@@ -123,7 +124,7 @@ classes:
 
 New classes can be added by adding a new key under `classes` and running `/smclass reload`. Class ids are case-insensitive. Missing numeric values use safe defaults; invalid numeric values fall back to safe defaults and a warning is logged.
 
-The `messages` section contains all player-facing messages with `&` color codes and supports the placeholders `%class%`, `%id%`, `%health%`, `%defense%`, `%damage%`, `%speed%`, `%range%` and `%combat%` where applicable. Menu titles, item names and lore are configured with `menu-title`, `menu-class-name`, `menu-class-lore`, `menu-current`, `menu-clear-name` and `menu-clear-lore`.
+Player-facing messages, menu titles and lore are loaded from the shared MCore language files (`plugins/MCore/lang/<code>.yml`, section `smclass`) and support the placeholders `%class%`, `%id%`, `%health%`, `%defense%`, `%damage%`, `%speed%`, `%range%` and `%combat%` where applicable. Players choose their language with `/language`. Keys available for optional overrides in a `messages` section of `config.yml` include `prefix`, `menu-title`, `menu-class-name`, `menu-class-lore`, `menu-current`, `menu-clear-name`, `menu-clear-lore`, `class-info`, `ranged`, `melee` and all command responses; configured values take precedence over the shared translations.
 
 ## Storage
 

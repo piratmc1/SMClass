@@ -1,10 +1,13 @@
 package com.date44.sMClass;
 
 import com.date44.mCore.MCore;
+import com.date44.mCore.PluginMessages;
 import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.Locale;
 
 /**
  * SMClass assigns configurable player classes and applies their attributes.
@@ -20,7 +23,7 @@ public final class SMClass extends JavaPlugin {
     private ClassRegistry classes;
     private ClassStorage storage;
     private ClassMenu menu;
-    private Messages messages;
+    private PluginMessages messages;
     private SMClassPlaceholders placeholders;
     private String defaultClassId = "";
 
@@ -93,7 +96,7 @@ public final class SMClass extends JavaPlugin {
      */
     public void reloadPlugin() {
         reloadConfig();
-        messages = new Messages(getConfig());
+        messages = core.localization().forPlugin("smclass", getConfig());
         classes = ClassRegistry.load(getConfig(), getLogger());
 
         defaultClassId = getConfig().getString(DEFAULT_CLASS_PATH, "").trim();
@@ -175,7 +178,14 @@ public final class SMClass extends JavaPlugin {
         return menu;
     }
 
-    public Messages messages() {
+    public PluginMessages messages() {
         return messages;
+    }
+
+    static String formatNumber(double value) {
+        if (value == Math.rint(value)) {
+            return String.valueOf((long) value);
+        }
+        return String.format(Locale.ROOT, "%.1f", value);
     }
 }

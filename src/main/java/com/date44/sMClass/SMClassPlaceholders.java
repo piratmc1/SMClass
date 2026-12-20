@@ -94,11 +94,11 @@ public final class SMClassPlaceholders extends PlaceholderExpansion {
             case "class" -> LEGACY_SECTION.serialize(LEGACY.deserialize(playerClass.displayName()));
             case "class_plain" -> plain(playerClass.displayName());
             case "class_id" -> playerClass.id();
-            case "health" -> Messages.formatNumber(playerClass.health());
-            case "defense" -> Messages.formatNumber(playerClass.defense());
-            case "damage" -> Messages.formatNumber(playerClass.damage());
-            case "speed" -> Messages.formatNumber(playerClass.speed());
-            case "range" -> Messages.formatNumber(playerClass.range());
+            case "health" -> SMClass.formatNumber(playerClass.health());
+            case "defense" -> SMClass.formatNumber(playerClass.defense());
+            case "damage" -> SMClass.formatNumber(playerClass.damage());
+            case "speed" -> SMClass.formatNumber(playerClass.speed());
+            case "range" -> SMClass.formatNumber(playerClass.range());
             case "combat" -> playerClass.ranged() ? "ranged" : "melee";
             case "ranged" -> Boolean.toString(playerClass.ranged());
             default -> null;
